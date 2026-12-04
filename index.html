@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>NOVA AI - Global Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b18;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% 0%,#24205a 0%,transparent 55%);
+}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px;border-bottom:1px solid #282b49;
+}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px;
+ background:linear-gradient(90deg,#00eaff,#a855f7);
+ background-clip:text;color:transparent}
+button{cursor:pointer}
+.lang{
+ background:#171b32;color:#fff;border:1px solid #45466d;
+ padding:9px 13px;border-radius:12px
+}
+main{max-width:760px;margin:auto;padding:25px 16px}
+.hero{text-align:center;padding:35px 0 20px}
+.orb{
+ width:105px;height:105px;border-radius:50%;margin:auto auto 22px;
+ background:radial-gradient(circle at 35% 30%,#fff,#00d9ff 20%,#5636e9 60%,#100c30);
+ box-shadow:0 0 30px #00d9ff88,0 0 65px #763bff66;
+ animation:pulse 3s infinite alternate;
+}
+@keyframes pulse{to{transform:scale(1.08);box-shadow:0 0 55px #00d9ffaa,0 0 90px #763bff99}}
+h1{font-size:34px;margin:10px 0}
+.subtitle{color:#a8afd0;line-height:1.8}
+.features{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:25px 0
+}
+.feature{
+ background:#14182c;border:1px solid #303657;
+ border-radius:16px;padding:17px;text-align:center
+}
+.feature span{font-size:25px}
+.feature h3{font-size:15px;margin:10px 0 5px}
+.feature p{font-size:12px;color:#9ca6c8;margin:0}
+.chat{
+ background:#11162a;border:1px solid #343b61;
+ border-radius:20px;padding:15px
+}
+.chat h2{font-size:18px;margin:5px 0 15px}
+#messages{min-height:100px;max-height:350px;overflow:auto}
+.msg{
+ padding:12px 14px;border-radius:14px;margin:10px 0;
+ background:#202744;line-height:1.8;overflow-wrap:anywhere
+}
+.user{background:#28205a}
+.input-area{display:flex;gap:8px;margin-top:15px}
+input{
+ min-width:0;flex:1;background:#090e20;color:white;
+ border:1px solid #414b70;border-radius:13px;padding:14px;
+ font-size:15px;outline:none
+}
+.send{
+ background:linear-gradient(120deg,#00c8ef,#7844ed);
+ color:white;border:0;border-radius:13px;padding:0 20px;font-size:18px
+}
+footer{text-align:center;color:#727d9f;font-size:12px;padding:30px}
+[dir="ltr"] .input-area{direction:ltr}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ NOVA AI</div>
+ <button class="lang" onclick="toggleLang()">English / فارسی</button>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="orb"></div>
+  <h1 id="title">به دنیای NOVA خوش آمدی</h1>
+  <p class="subtitle" id="subtitle">
+   دستیار هوشمند چندمنظوره، همیشه آماده کمک به تو
+  </p>
+ </section>
+
+ <section class="features">
+  <div class="feature"><span>💬</span><h3>گفت‌وگوی هوشمند</h3><p>پاسخ به سؤالات</p></div>
+  <div class="feature"><span>🎨</span><h3>تولید تصویر</h3><p>خلق تصاویر خلاقانه</p></div>
+  <div class="feature"><span>🎙️</span><h3>دستیار صوتی</h3><p>تعامل با صدا</p></div>
+  <div class="feature"><span>🌍</span><h3>مترجم چندزبانه</h3><p>ارتباط جهانی</p></div>
+ </section>
+
+ <section class="chat">
+  <h2 id="chatTitle">✦ با NOVA صحبت کن</h2>
+  <div id="messages">
+   <div class="msg" id="welcome">
+    سلام! من NOVA هستم. چطور می‌توانم کمکت کنم؟
+   </div>
+  </div>
+  <div class="input-area">
+   <input id="prompt" placeholder="پیامت را اینجا بنویس..." />
+   <button class="send" onclick="sendMessage()">➤</button>
+  </div>
+ </section>
+</main>
+
+<footer>© 2026 NOVA AI · Your Global AI Assistant</footer>
+
+<script>
+let english=false;
+
+function toggleLang(){
+ english=!english;
+ document.documentElement.lang=english?"en":"fa";
+ document.documentElement.dir=english?"ltr":"rtl";
+ document.getElementById("title").textContent=
+ english?"Welcome to NOVA":"به دنیای NOVA خوش آمدی";
+ document.getElementById("subtitle").textContent=
+ english?"Your multilingual AI assistant":"دستیار هوشمند چندمنظوره، همیشه آماده کمک به تو";
+ document.getElementById("chatTitle").textContent=
+ english?"✦ Chat with NOVA":"✦ با NOVA صحبت کن";
+ document.getElementById("welcome").textContent=
+ english?"Hello! I am NOVA. How can I help you?":"سلام! من NOVA هستم. چطور می‌توانم کمکت کنم؟";
+ document.getElementById("prompt").placeholder=
+ english?"Type your message...":"پیامت را اینجا بنویس...";
+}
+
+function sendMessage(){
+ const input=document.getElementById("prompt");
+ const value=input.value.trim();
+ if(!value)return;
+
+ const messages=document.getElementById("messages");
+ const user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=value;
+ messages.appendChild(user);
+
+ const reply=document.createElement("div");
+ reply.className="msg";
+ reply.textContent=english
+ ?"This is the NOVA interface demo. The AI model will be connected in the next development stage."
+ :"این نسخه آزمایشی رابط NOVA است. در مرحله بعد، مغز هوش مصنوعی را به آن متصل می‌کنیم.";
+ messages.appendChild(reply);
+
+ input.value="";
+ messages.scrollTop=messages.scrollHeight;
+}
+
+document.getElementById("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
